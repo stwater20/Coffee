@@ -56,26 +56,13 @@ nav a[aria-current]:after{content:"";position:absolute;left:10%;bottom:-3px;widt
 .scene{position:relative;mix-blend-mode:multiply;width:103%;justify-self:center;display:block;line-height:0}
 .scene img{width:100%;aspect-ratio:1.5;mask-image:linear-gradient(to right, transparent 0%,#000 9%,#000 93%,transparent 100%)}
 .scene.espresso img{mask-image:linear-gradient(to right,transparent,#000 7%,#000 95%,transparent),linear-gradient(transparent 63%,#000 71%);mask-composite:add}
-.flow,.steam{position:absolute;pointer-events:none;fill:none}
-.flow{inset:0;stroke:#ffe3a0;stroke-width:4px;stroke-linecap:round}
-.flow path{stroke-dasharray:4 24 9 38;animation:flow 1s linear infinite}
-.flow ellipse{transform-box:fill-box;transform-origin:center;animation:ripple 2s ease-out infinite;stroke-width:2}
-.steam{width:16%;top:-5%;left:39%;stroke:#bb9967;stroke-width:3.5;stroke-linecap:round;opacity:.7}
-.espresso .steam{width:10%;top:50%;left:45%;stroke:#fff5cd;mix-blend-mode:screen}
-.moka-pot .steam{left:18%;top:44%;width:14%}
-.steam path{stroke-dasharray:23 85;animation:steam 4s infinite ease-out}
-.steam path:nth-child(2){animation-delay:-2.6s}
-.steam path:last-child{animation-delay:-1.4s}
-@keyframes steam{from{stroke-dashoffset:23;opacity:0}35%{opacity:.95}to{stroke-dashoffset:-85;opacity:0}}
-@keyframes flow{to{stroke-dashoffset:-75}}
-@keyframes ripple{0%{transform:scale(.35);opacity:.9}to{transform:scale(1.65);opacity:0}}
 .section-heading{gap:17px;margin-bottom:23px}
 .section-heading .caps{color:#807967;font-size:12px;letter-spacing:.16em;margin-top:6px}
 .rule{flex:1;height:1px;background:var(--line);margin:0 6px}
 .arrows{gap:10px}
 .methods{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(10px,1.15vw,18px)}
 .method{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:21px 6px 18px;background:rgba(255,254,249,.64);border:1px solid var(--line);border-radius:18px;line-height:1.4}
-.method img{width:clamp(70px,6.3vw,96px);mix-blend-mode:multiply;margin-bottom:11px;transition:transform .3s}
+.method .mini{width:clamp(70px,6.3vw,96px);mix-blend-mode:multiply;margin-bottom:11px;transition:transform .3s}
 .method strong{font-size:18px;font-weight:800;letter-spacing:.04em}
 .method span{font:italic 420 15px/1.4 var(--serif);color:#786855;margin-top:3px}
 .method[aria-current]{background:#edf1e5;border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
@@ -89,14 +76,14 @@ html:lang(en) .pill{padding:0 24px}
 .round:not(:disabled):hover,.lang:hover,.pill:not(.primary):hover{border-color:var(--green);background:#e5ecdd}
 .primary:not(:disabled):hover,.run:not(:disabled):hover{background:#286147;color:white;transform:translateY(-2px);box-shadow:0 4px 10px #16372922}
 .method:hover{border-color:var(--green);background:#f0f2e7}
-.method:hover img{transform:translateY(-3px) rotate(-3deg)}
+.method:hover .mini{transform:translateY(-3px)}
 }
 
 
 #guide,.feature,.places,.machines,.heading{margin:86px auto 0}
 #guide .section-heading{margin-bottom:38px}
 .inline{display:inline-flex;gap:9px;font-weight:800;line-height:1.5}
-.inline .i,.sec .i{width:18px}
+.inline .i{width:18px}
 .share{font-size:15px}
 .guide-grid{display:grid;grid-template-columns:34% 1fr;gap:7%}
 .recipe{position:sticky;top:28px;background:var(--card);border:1px solid var(--line);border-radius:19px;overflow:hidden}
@@ -121,7 +108,6 @@ aside h3{display:flex;align-items:center;gap:9px}
 aside .inline{margin-top:12px}
 .source{font-size:14px;margin-top:18px;color:var(--muted)}
 .source a{text-decoration:underline;text-underline-offset:3px}
-.source .i{width:14px}
 .feature{border-radius:22px;background:#e9eddf;display:grid;grid-template-columns:46% 54%;align-items:stretch;overflow:hidden}
 .feature img{width:100%;height:100%;object-fit:cover}
 .feature>div{padding:7% 10%;align-self:center}
@@ -150,7 +136,7 @@ footer span{color:var(--muted)}
 .gear{grid-template-columns:1fr 1fr;column-gap:56px}
 .gear article{display:flex;gap:24px;align-items:center;padding:16px 0 29px;border-bottom:1px solid var(--line)}
 .gear article:target{border-color:var(--rust)}
-.gear img{width:24%;mix-blend-mode:multiply}
+.gear .mini{width:24%;mix-blend-mode:multiply}
 .gear .inline{margin-top:12px;font-size:15px}
 html:has(dialog[open]){overflow:hidden}
 dialog{padding:0;width:min(910px,92vw);max-height:94dvh;max-width:none;border:none;border-radius:24px;background:var(--paper);color:var(--ink);box-shadow:0 20px 90px #091b1147}
@@ -194,7 +180,7 @@ dialog[open]{animation:appear .22s ease-out}
  .stats{margin:17px 0 23px}
  .pill{min-height:51px}
  .method{padding:14px 6px}
- .method img{width:74px}
+ .method .mini{width:74px}
  .section-heading{margin-bottom:15px}
 }
 @media(max-width:1200px){
@@ -223,13 +209,13 @@ dialog[open]{animation:appear .22s ease-out}
  .pill,html:lang(en) .pill{padding:0 18px;font-size:15px;min-height:49px}
  .methods{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding:3px 2px 10px}
  .method{flex:none;width:132px;scroll-snap-align:start}
- .method img{width:73px}
+ .method .mini{width:73px}
  .guide-grid{grid-template-columns:36% 1fr;gap:4%}
  .machines{grid-template-columns:1fr 1fr}
  .timer output{font-size:27px}
  .gear article{gap:13px}
  .places,.gear{grid-template-columns:1fr}
- .gear img{width:120px}
+ .gear .mini{width:120px}
  .places article{border-bottom:1px solid var(--line);padding:0 0 22px}
  .places p{margin-bottom:14px}
  .mast{min-height:74px}
@@ -314,7 +300,7 @@ dialog[open]{animation:appear .22s ease-out}
  .banner h1,.heading h1{font-size:32px}
  .machines{margin-bottom:36px}
  .machines article{padding:19px;margin:13px 0}
- .gear img{width:24%}
+ .gear .mini{width:24%}
  .gear article{padding:8px 0 18px;gap:19px}
  .demo{display:flex;flex-direction:column}
  .dialog-bar{padding:12px 14px;gap:7px}
@@ -347,13 +333,12 @@ dialog[open]{animation:appear .22s ease-out}
 @media(prefers-reduced-motion:reduce){
  :root{scroll-behavior:auto}
  *,*:before,*:after{animation:none!important;transition:none!important}
- .steam,.flow{display:none}
 }
 
 
 .parts{display:grid;grid-template-columns:52% 1fr;gap:5%;align-items:center;margin:36px 0 64px}
 .plate{position:relative}
-.plate img{mix-blend-mode:multiply;mask-image:linear-gradient(to right,transparent,#000 6%,#000 95%,transparent)}
+.plate img{mask-image:linear-gradient(to right,transparent,#000 6%,#000 95%,transparent)}
 .plate button,.parts summary span{width:32px;height:32px;display:grid;place-content:center;border-radius:50%;font:800 15px var(--sans);border:1px solid var(--green);flex:none}
 .plate button{position:absolute;transform:translate(-50%,-50%);width:38px;height:38px;background:var(--card);outline:4px solid #fff9ea7e}
 .plate button:focus-visible{outline-color:var(--rust)}

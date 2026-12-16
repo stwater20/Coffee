@@ -2,15 +2,14 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { recipes } from './recipes.mjs'
 import { regions, machines, accessories, sources, parts } from './features.mjs'
+import { brewArt, miniature, machineArt } from './motion.mjs'
 import { icon as i } from './icons.mjs'
 
-const host='https://coffee.sectools.tw'
+import {host,path,alternates,metadata,sitemap} from './seo.mjs'
 const version=file=>createHash('sha256').update(readFileSync('docs/'+file)).digest('hex').slice(0,10)
 const routes=[...recipes.map(r=>r.id),'gear','taiwan']
-const path=(id,en)=>(en?'/en/':'/')+(id==='espresso'?'':id+'/')
 const pad=n=>String(n).padStart(2,'0')
 const text=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;')
-const urls=[]
 const render=(id,en)=>{
  const t=(zh,english)=>en?english:zh
  const l=a=>Array.isArray(a)?a[en]:a
@@ -20,11 +19,7 @@ const render=(id,en)=>{
  const index=routes.indexOf(id), r=recipes[index]
  const main=id==='espresso', tw=id==='taiwan'
  const label=r?l(r.name):tw?t('台灣咖啡','Taiwanese coffee'):t('器具圖鑑','Equipment')
- const title=(main?t('咖啡沖煮模擬器｜義式濃縮與 7 種互動咖啡教學','Interactive Coffee Simulator & 7 Brewing Guides'):r?t(label+'教學｜沖煮步驟、比例與計時器','How to Brew '+label+' | Recipe & Timer'):tw?t('台灣咖啡產區旅行｜阿里山、古坑與東山','Taiwan Coffee Guide | Alishan, Gukeng & Dongshan'):t('咖啡器具圖鑑｜咖啡機種類、磨豆機與沖煮器材','Coffee Equipment Guide | Machines, Grinders & Brewers'))+' | Brew Island'
- const description=main?t('從義式濃縮、手沖到冷萃，跟著插畫動手泡咖啡，或播放自動示範。學會研磨、填壓與萃取，搭配七種沖煮配方、計時器、咖啡機圖鑑與台灣產區指南。','Brew espresso step by step, watch animated demonstrations and explore seven coffee recipes with built-in timers, equipment guides and coffee farms in Taiwan.'):r?l(r.desc).replace('\n','')+t('用互動插畫練習沖煮，查看研磨度、用量和時間。',' Learn the technique with an interactive recipe and timer.'):tw?t('沿著台灣西部山線，走訪雲林古坑、嘉義阿里山與台南東山，跟著地圖認識台灣咖啡與在地莊園。','Explore three Taiwanese coffee regions with maps and tasting ideas, from Gukeng and Alishan to Coffee Road 175 in Dongshan.'):t('比較半自動、全自動、膠囊與滴濾咖啡機，從九種咖啡器具圖解找到適合你的沖煮方式。','Compare four coffee machine types and discover nine brewers and tools in an illustrated equipment guide.')
- const schema=[{'@type':'WebSite','@id':host+'/#website',name:'Brew Island',url:host+'/',inLanguage:['zh-Hant-TW','en']},
- { '@type':'WebPage',url,name:title,description,inLanguage:lang,isPartOf:{'@id':host+'/#website'}}]
- if(r) schema.push({'@type':'HowTo',name:t(label+'沖煮教學','How to brew '+label),inLanguage:lang,image:host+'/assets/'+id+'.webp',url:url+'#guide',supply:[{'@type':'HowToSupply',name:r.dose+t(' g 咖啡豆',' g coffee beans')}],tool:[{'@type':'HowToTool',name:l(r.gear)}],step:r.steps.map((s,j)=>({'@type':'HowToStep',name:s[1+en],text:s[3+en],url:url+'#step-'+(j+1),position:j+1}))})
+ const {title,description,schema,image,alt}=metadata({id,en,r,lang,label,l,t})
  const logo=`<a class="wordmark" href="${root}"><img src="/assets/mark.svg" alt="" width="48" height="48">Brew Island</a>`
  const langLink=`<a href="${path(id,1-en)}" class="lang" hreflang="${t('en','zh-Hant-TW')}" aria-label="${t('Switch to English','切換成繁體中文')}">${i('globe')}${t('EN','繁中')}</a>`
  const sound=`<button class="sound round" aria-pressed="false" aria-label="${t('沖煮音效','Brewing sounds')}" title="${t('沖煮音效','Brewing sounds')}">${i('mute')}${i('sound')}</button>`
@@ -53,17 +48,16 @@ const render=(id,en)=>{
  <div class="actions"><button class="pill primary" data-open="manual">${i('hand')}${t('動手沖煮','Start brewing')}</button><button class="pill" data-open="auto">${i('play')}<span>${t('自動示範','Watch demo')}</span></button></div></div>
  <button class="scene ${id}" data-open="manual" aria-label="${t('動手沖煮','Start brewing')} · ${label}">
  <img src="/assets/${id}.webp" width="1536" height="1024" fetchpriority="high" alt="${l(r.gear)}">
- ${main?`<svg class="flow" viewBox="0 0 1536 1024" aria-hidden="true"><path d="M673 578L674 653M745 578L744 653"/><ellipse cx="674" cy="653" rx="13" ry="3"/><ellipse cx="744" cy="653" rx="13" ry="3"/></svg>`:''}
- ${id!=='cold-brew'?`<svg class="steam" viewBox="0 0 100 100" aria-hidden="true"><path d="M30 93C56 62 3 52 35 23"/><path d="M52 90C87 48 22 38 61 5"/><path d="M78 87C100 63 60 50 81 28"/></svg>`:''}</button></section>
+ ${brewArt(id)}</button></section>
  <section class="chooser" aria-label="${t('選擇沖煮方式','Choose your method')}">${titleRow(t('選擇沖煮方式','Choose your brew'),'BREW METHODS',controls)}
- <div class="methods">${recipes.map((x,j)=>`<a href="${href(x.id)}" class="method" ${j===index?'aria-current="page"':''}>${j===index?i('check'):''}<img src="/assets/mini-${x.id}.webp" width="100" height="100" alt=""><strong>${l(x.name)}</strong><span>${en?l(x.time):x.name[1]}</span></a>`).join('')}</div></section>
+ <div class="methods">${recipes.map((x,j)=>`<a href="${href(x.id)}" class="method" ${j===index?'aria-current="page"':''}>${j===index?i('check'):''}${miniature(x.id)}<strong>${l(x.name)}</strong><span>${en?l(x.time):x.name[1]}</span></a>`).join('')}</div></section>
  <section id="guide">${titleRow(t(label+'沖煮指南',label+' brew guide'),'BREW GUIDE',`<button class="inline share">${i('link')}<span>${t('複製連結','Copy link')}</span></button>`)}
  <div class="guide-grid"><div class="info"><div class="recipe"><a class="inline" href="${href('gear')}#${id}">${l(r.gear)} ${i('right')}</a>
  <dl>${params.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
  <div class="timer" data-duration="${r.timer}"><div>${i('clock')}${t('實際沖煮計時','Brew timer')}</div><div><output role="timer" aria-live="off"></output><button class="round run" aria-label="${t('開始或暫停計時','Start or pause timer')}">${i('play')}${i('pause')}</button><button class="round reset" aria-label="${t('重設計時','Reset timer')}">${i('reset')}</button></div><small>${l(r.start)}</small></div></div></div>
  <div><ol>${r.steps.map(([key,zh,eng,body,copy],j)=>`<li id="step-${j+1}" data-step="${key}"><span>${pad(j+1)}</span><div><h3>${t(zh,eng)}${key==='spray'?`<small>${t('選用','Optional')}</small>`:''}</h3><p>${t(body,copy)}</p></div></li>`).join('')}</ol>
  <aside><h3>${i('cup')}${t('調整下一杯','Dial in your next cup')}</h3><p>${l(r.tip)}</p></aside>
- <p class="source">${t('延伸閱讀','Further reading')} · <a href="${sources[index][1]}">${sources[index][0]} ${i('external')}</a></p></div></div></section>
+ <p class="source">${t('延伸閱讀','Further reading')} · <a href="${sources[index][1]}">${sources[index][0]}</a></p></div></div></section>
  ${travel}
  <dialog aria-labelledby="step-name"><div class="dialog-bar"><span class="caps"></span>${helper}${sound}${langLink}<button class="round close" aria-label="${t('關閉','Close')}">${i('close')}</button></div>
  <div class="progress"></div>
@@ -74,43 +68,52 @@ const render=(id,en)=>{
 
  function partsGuide(){
   return titleRow(t('認識義式咖啡機','Inside the espresso machine'),'ESPRESSO MACHINE')+
-   `<section class="parts"><div class="plate"><img src="/assets/espresso.webp" width="1536" height="1024" alt="${t('義式咖啡機構造','Espresso machine parts')}">
+   `<section class="parts"><div class="plate"><div class="press-plate"><img src="/assets/espresso.webp" width="1536" height="1024" alt="${t('義式咖啡機構造','Espresso machine parts')}">${brewArt('espresso')}</div>
    ${parts.map(([x,y,zh,eng],j)=>`<button style="left:${x}%;top:${y}%" aria-label="${j+1} · ${t(zh,eng)}" aria-pressed="${j===0}">${j+1}</button>`).join('')}</div>
    <div class="parts-list">${parts.map((a,j)=>`<details name="parts" ${j?'':'open'}><summary><span>${j+1}</span>${a[2+en]}${i('down')}</summary><p>${a[4+en]}</p></details>`).join('')}</div>
    </section>`
  }
  function articles(){
- const places=regions.map((a,j)=>`<article><div class="caps">0${j+1} / ${a[1].split(',')[0]}</div><h2>${l(a)}</h2><p>${a[4+en]}</p><div><a class="inline" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(a[2])}">${i('pin')} ${t('地圖','Map')}</a><a class="inline" href="${text(a[3])}">${t('官方介紹','Local guide')} ${i('external')}</a></div></article>`).join('')
- const gear=[...recipes,...accessories].map((x,j)=>`<article id="${x.id}"><img loading="lazy" src="/assets/mini-${x.id}.webp" width="150" height="150" alt=""><div><h3>${l(x.gear)}</h3><p>${l(x.why)}</p>${j<7?`<a class="inline" href="${href(x.id)}">${t('體驗沖煮','Try brewing')} ${i('right')}</a>`:''}</div></article>`).join('')
+ const places=regions.map((a,j)=>`<article><div class="caps">0${j+1} / ${a[1].split(',')[0]}</div><h2>${l(a)}</h2><p>${a[4+en]}</p><div><a class="inline" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(a[2])}">${i('pin')} ${t('地圖','Map')}</a><a class="inline" href="${text(a[3])}">${t('官方介紹','Local guide')}</a></div></article>`).join('')
+ const gear=[...recipes,...accessories].map((x,j)=>`<article id="${x.id}">${miniature(x.id)}<div><h3>${l(x.gear)}</h3><p>${l(x.why)}</p>${j<7?`<a class="inline" href="${href(x.id)}">${t('體驗沖煮','Try brewing')} ${i('right')}</a>`:''}</div></article>`).join('')
  return tw?`<div class="feature banner"><img src="/assets/taiwan.webp" width="768" height="512" alt="${t('阿里山的咖啡果實與登山鐵路插畫','Coffee cherries and a mountain railway in Alishan')}"><div>${eyebrow('TAIWAN COFFEE')}<h1>${t('台灣咖啡之旅','Coffee in Taiwan')}</h1><p>${description}</p></div></div><section class="places">${places}</section>
  <aside><h2>${t('怎麼挑一包台灣豆？','Choosing a bag to take home')}</h2><p>${t('看看包裝上的生產地、莊園、品種、處理法和烘焙日期，確認咖啡豆是在台灣種植。第一次比較產地時，挑兩款烘焙度相近、處理法相同的豆子，用同一個手沖配方各泡一杯。','Check the growing region, farm, variety, processing method and roast date. Look for beans grown in Taiwan. To compare regions, choose two lots with similar roasts and the same process. Brew each with the same pour-over recipe.')}</p><a class="inline" href="${href('pour-over')}">${t('試試手沖咖啡','Try a pour over')} ${i('right')}</a></aside>`:
- `<div class="heading">${eyebrow('COFFEE EQUIPMENT')}<h1>${t('咖啡器具圖鑑','Coffee equipment')}</h1><p>${description}</p></div>${partsGuide()}${titleRow(t('怎麼選咖啡機？','Which machine suits you?'),'MACHINES')}<section class="machines">${machines.map(x=>`<article><h3>${l(x)}</h3><p>${x[2+en]}</p></article>`).join('')}</section>${titleRow(t('沖煮器具','Brewing tools'),'BREWING TOOLS')}<section class="gear">${gear}</section>${travel}`
+ `<div class="heading">${eyebrow('COFFEE EQUIPMENT')}<h1>${t('咖啡器具圖鑑','Coffee equipment')}</h1><p>${description}</p></div>${partsGuide()}${titleRow(t('怎麼選咖啡機？','Which machine suits you?'),'MACHINES')}<section class="machines">${machines.map((x,j)=>`<article>${machineArt(j)}<h3>${l(x)}</h3><p>${x[2+en]}</p></article>`).join('')}</section>${titleRow(t('沖煮器具','Brewing tools'),'BREWING TOOLS')}<section class="gear">${gear}</section>${travel}`
  }
  const content=r?methodPage():articles()
- const cover=tw?'taiwan':r?id:'espresso'
  return `<!doctype html>
 <html lang="${lang}"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${title}</title>
+<title>${text(title)}</title>
+<meta name="robots" content="max-image-preview:large">
 <meta name="description" content="${text(description)}">
 <meta name="theme-color" content="#fcf8ee">
 <link rel="canonical" href="${url}">
-<link rel="alternate" hreflang="zh-Hant-TW" href="${host+path(id,0)}">
-<link rel="alternate" hreflang="en" href="${host+path(id,1)}">
-<link rel="alternate" hreflang="x-default" href="${host+path(id,0)}">
+${Object.entries(alternates(id)).map(([lang,url])=>`<link rel="alternate" hreflang="${lang}" href="${url}">`).join('\n')}
 <meta property="og:title" content="${text(title)}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Brew Island">
 <meta property="og:url" content="${url}">
 <meta property="og:locale" content="${t('zh_TW','en_US')}">
 <meta property="og:description" content="${text(description)}">
-<meta property="og:image" content="${host}/assets/social-${cover}.jpg">
+<meta property="og:locale:alternate" content="${t('en_US','zh_TW')}">
+<meta property="og:image" content="${image}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${text(alt)}">
+<meta name="twitter:title" content="${text(title)}">
+<meta name="twitter:description" content="${text(description)}">
+<meta name="twitter:image" content="${image}">
+<meta name="twitter:image:alt" content="${text(alt)}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icon.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/icon.png">
 <link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces.woff2" crossorigin>
 ${!en?'<link rel="preload" as="font" type="font/woff2" href="/fonts/serif-tc.woff2" crossorigin>':''}
 <link rel="stylesheet" href="/style.css?v=${version('style.css')}">
+<link rel="stylesheet" href="/motion.css?v=${version('motion.css')}">
 <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':schema})}</script>
 <script type="module" src="/site.js?v=${version('site.js')}"></script>
 </head>
@@ -120,9 +123,8 @@ for(const id of routes) for(const en of [0,1]){
  const dir='docs'+path(id,en)
  mkdirSync(dir,{recursive:true})
  writeFileSync(dir+'index.html',render(id,en))
- urls.push(host+path(id,en))
 }
-writeFileSync('docs/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(url=>`  <url><loc>${url}</loc></url>`).join('\n')+'\n</urlset>\n')
+writeFileSync('docs/sitemap.xml',sitemap(routes))
 writeFileSync('docs/robots.txt',`User-agent: *
 Allow: /
 Sitemap: ${host}/sitemap.xml

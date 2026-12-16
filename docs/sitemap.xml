@@ -1,21 +1,129 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://coffee.sectools.tw/</loc></url>
-  <url><loc>https://coffee.sectools.tw/en/</loc></url>
-  <url><loc>https://coffee.sectools.tw/pour-over/</loc></url>
-  <url><loc>https://coffee.sectools.tw/en/pour-over/</loc></url>
-  <url><loc>https://coffee.sectools.tw/moka-pot/</loc></url>
-  <url><loc>https://coffee.sectools.tw/en/moka-pot/</loc></url>
-  <url><loc>https://coffee.sectools.tw/french-press/</loc></url>
-  <url><loc>https://coffee.sectools.tw/en/french-press/</loc></url>
-  <url><loc>https://coffee.sectools.tw/aeropress/</loc></url>
-  <url><loc>https://coffee.sectools.tw/en/aeropress/</loc></url>
-  <url><loc>https://coffee.sectools.tw/siphon/</loc></url>
-  <url><loc>https://coffee.sectools.tw/en/siphon/</loc></url>
-  <url><loc>https://coffee.sectools.tw/cold-brew/</loc></url>
-  <url><loc>https://coffee.sectools.tw/en/cold-brew/</loc></url>
-  <url><loc>https://coffee.sectools.tw/gear/</loc></url>
-  <url><loc>https://coffee.sectools.tw/en/gear/</loc></url>
-  <url><loc>https://coffee.sectools.tw/taiwan/</loc></url>
-  <url><loc>https://coffee.sectools.tw/en/taiwan/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://coffee.sectools.tw/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://coffee.sectools.tw/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://coffee.sectools.tw/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coffee.sectools.tw/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coffee.sectools.tw/"/>
+  </url>
+  <url>
+    <loc>https://coffee.sectools.tw/en/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://coffee.sectools.tw/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://coffee.sectools.tw/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coffee.sectools.tw/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coffee.sectools.tw/"/>
+  </url>
+  <url>
+    <loc>https://coffee.sectools.tw/pour-over/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://coffee.sectools.tw/pour-over/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://coffee.sectools.tw/pour-over/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coffee.sectools.tw/en/pour-over/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coffee.sectools.tw/pour-over/"/>
+  </url>
+  <url>
+    <loc>https://coffee.sectools.tw/en/pour-over/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://coffee.sectools.tw/pour-over/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://coffee.sectools.tw/pour-over/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coffee.sectools.tw/en/pour-over/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coffee.sectools.tw/pour-over/"/>
+  </url>
+  <url>
+    <loc>https://coffee.sectools.tw/moka-pot/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://coffee.sectools.tw/moka-pot/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://coffee.sectools.tw/moka-pot/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coffee.sectools.tw/en/moka-pot/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coffee.sectools.tw/moka-pot/"/>
+  </url>
+  <url>
+    <loc>https://coffee.sectools.tw/en/moka-pot/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://coffee.sectools.tw/moka-pot/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://coffee.sectools.tw/moka-pot/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coffee.sectools.tw/en/moka-pot/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coffee.sectools.tw/moka-pot/"/>
+  </url>
+  <url>
+    <loc>https://coffee.sectools.tw/french-press/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://coffee.sectools.tw/french-press/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://coffee.sectools.tw/french-press/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coffee.sectools.tw/en/french-press/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coffee.sectools.tw/french-press/"/>
+  </url>
+  <url>
+    <loc>https://coffee.sectools.tw/en/french-press/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://coffee.sectools.tw/french-press/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://coffee.sectools.tw/french-press/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coffee.sectools.tw/en/french-press/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coffee.sectools.tw/french-press/"/>
+  </url>
+  <url>
+    <loc>https://coffee.sectools.tw/aeropress/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://coffee.sectools.tw/aeropress/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://coffee.sectools.tw/aeropress/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coffee.sectools.tw/en/aeropress/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coffee.sectools.tw/aeropress/"/>
+  </url>
+  <url>
+    <loc>https://coffee.sectools.tw/en/aeropress/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://coffee.sectools.tw/aeropress/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://coffee.sectools.tw/aeropress/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coffee.sectools.tw/en/aeropress/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coffee.sectools.tw/aeropress/"/>
+  </url>
+  <url>
+    <loc>https://coffee.sectools.tw/siphon/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://coffee.sectools.tw/siphon/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://coffee.sectools.tw/siphon/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coffee.sectools.tw/en/siphon/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coffee.sectools.tw/siphon/"/>
+  </url>
+  <url>
+    <loc>https://coffee.sectools.tw/en/siphon/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://coffee.sectools.tw/siphon/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://coffee.sectools.tw/siphon/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coffee.sectools.tw/en/siphon/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coffee.sectools.tw/siphon/"/>
+  </url>
+  <url>
+    <loc>https://coffee.sectools.tw/cold-brew/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://coffee.sectools.tw/cold-brew/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://coffee.sectools.tw/cold-brew/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coffee.sectools.tw/en/cold-brew/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coffee.sectools.tw/cold-brew/"/>
+  </url>
+  <url>
+    <loc>https://coffee.sectools.tw/en/cold-brew/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://coffee.sectools.tw/cold-brew/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://coffee.sectools.tw/cold-brew/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coffee.sectools.tw/en/cold-brew/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coffee.sectools.tw/cold-brew/"/>
+  </url>
+  <url>
+    <loc>https://coffee.sectools.tw/gear/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://coffee.sectools.tw/gear/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://coffee.sectools.tw/gear/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coffee.sectools.tw/en/gear/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coffee.sectools.tw/gear/"/>
+  </url>
+  <url>
+    <loc>https://coffee.sectools.tw/en/gear/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://coffee.sectools.tw/gear/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://coffee.sectools.tw/gear/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coffee.sectools.tw/en/gear/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coffee.sectools.tw/gear/"/>
+  </url>
+  <url>
+    <loc>https://coffee.sectools.tw/taiwan/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://coffee.sectools.tw/taiwan/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://coffee.sectools.tw/taiwan/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coffee.sectools.tw/en/taiwan/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coffee.sectools.tw/taiwan/"/>
+  </url>
+  <url>
+    <loc>https://coffee.sectools.tw/en/taiwan/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://coffee.sectools.tw/taiwan/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://coffee.sectools.tw/taiwan/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coffee.sectools.tw/en/taiwan/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coffee.sectools.tw/taiwan/"/>
+  </url>
 </urlset>

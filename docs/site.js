@@ -7,6 +7,12 @@ const t=(zh,eng)=>en?eng:zh
 const id=document.body.dataset.method
 const pad=n=>String(n).padStart(2,'0')
 const disabledMotion=matchMedia('(prefers-reduced-motion: reduce)')
+if('IntersectionObserver' in window){
+ const observer=new IntersectionObserver(entries=>{
+  for(const entry of entries)entry.target.classList.toggle('out-of-view',!entry.isIntersecting)
+ })
+ $$('.ink-motion,.machine-illustration').forEach(art=>observer.observe(art))
+}
 const store={
  get(key){try{return localStorage.getItem('island-'+key)}catch{return null}},
  set(key,value){try{localStorage.setItem('island-'+key,value)}catch{ /* Private browsing */ }}

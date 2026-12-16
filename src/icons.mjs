@@ -12,7 +12,6 @@ const paths = {
  right:'<path d="M4 12h16m-7-7 7 7-7 7"/>',
  left:'<path d="M20 12H4m7-7-7 7 7 7"/>',
  up:'<path d="M12 20V4m-7 7 7-7 7 7"/>',
- external:'<path d="m5 19 14-14M6 5h13v13"/>',
  check:'<path d="m5 12 5 5 9-10" stroke-width="2.5"/>',
  close:'<path d="M5 5l14 14M5 19 19 5"/>',
  menu:'<path d="M2 5h20M2 12h20M2 19h20"/>',
