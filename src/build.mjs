@@ -33,7 +33,8 @@ const render=(id,en)=>{
  const header=`<header><div class="wrap mast">${logo}
  <nav id="nav">${nav.map(([name,link],j)=>`<a href="${link}" ${j===(r?0:tw?3:2)?'aria-current="page"':''}>${name}</a>`).join('')}</nav>
  <div class="controls">${r?helper+sound:''}${langLink}<button class="hamburger round" aria-expanded="false" aria-controls="nav" aria-label="${t('選單','Menu')}">${i('menu')}${i('close')}</button></div></div></header>`
- const footer=`<footer><div class="wrap">${logo}<span>© 2026 Brew Island</span><a class="sec" href="https://sectools.tw/">${t('探索更多工具','Explore more tools')}<b>SecTools.tw</b> ${i('external')}</a><a class="round" href="#top" aria-label="${t('回到頂部','Back to top')}">${i('up')}</a></div></footer>`
+ const credit=t('由 <b>SecTools.tw</b> 設計與維護','Designed and maintained by <b>SecTools.tw</b>')
+ const footer=`<footer><div class="wrap">${logo}<span>© 2026 Brew Island</span><a class="sec" href="https://sectools.tw/">${credit}</a><a class="round" href="#top" aria-label="${t('回到頂部','Back to top')}">${i('up')}</a></div></footer>`
  const titleRow=(a,b,extra='')=>`<div class="section-heading"><h2>${a}</h2>${!en?`<span class="caps">${b}</span>`:''}<span class="rule"></span>${extra}</div>`
  const eyebrow=(value)=>`<div class="eyebrow caps">${i('beans')}<span></span>${value}</div>`
  const travel=`<article class="feature"><img src="/assets/taiwan.webp" width="768" height="512" loading="lazy" alt="${t('阿里山小火車與山坡上的咖啡園插畫','Illustration of a train passing a hillside coffee farm in Alishan')}"><div>${eyebrow('TAIWAN COFFEE')}<h2>${t('從產地喝懂台灣咖啡','A taste of Taiwan')}</h2><p>${t('從古坑的山坡、阿里山的雲霧，到東山的咖啡公路，跟著一顆咖啡果實去旅行。','Follow the coffee harvest from Gukeng through misty Alishan to the winding roads of Dongshan.')}</p><a class="inline" href="${href('taiwan')}">${t('探索台灣產區','Visit the growing regions')} ${i('right')}</a></div></article>`

@@ -131,7 +131,7 @@ function simulator(){
  let index=0,auto=false,paused=false,running=false,elapsed=0,frame=0,last=0,painted=-1
  const done=()=>index===steps.length
  const key=()=>steps[index]?.key||'done'
- let assisted=store.get('aoi')==='on'
+ let assisted=store.get('aoi')!=='off'
  function showGuide(){
   document.body.classList.toggle('assisted',assisted)
   $$('.helper').forEach(btn=>btn.setAttribute('aria-pressed',String(assisted)))

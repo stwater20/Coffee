@@ -22,7 +22,8 @@ for(const url of urls){
  assert.ok(html.includes(`rel="canonical" href="${url}"`))
  assert.ok(html.includes(`hreflang="zh-Hant-TW" href="${host+zh}"`))
  assert.ok(html.includes(`hreflang="en" href="${host}/en${zh}"`))
- assert.ok(html.includes('href="https://sectools.tw/"'))
+ const credit=html.match(/<a class="sec" href="https:\/\/sectools.tw\/">(.*?)<\/a>/)?.[1]
+ assert.equal(credit,lang==='en'?'Designed and maintained by <b>SecTools.tw</b>':'由 <b>SecTools.tw</b> 設計與維護')
  assert.ok(!html.includes('undefined'))
  assert.equal((html.match(/<h1>/g)||[]).length,1)
  const title=html.match(/<title>(.+?)<\/title>/)[1]

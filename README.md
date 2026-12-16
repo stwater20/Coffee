@@ -2,7 +2,7 @@
 
 [繁體中文](https://coffee.sectools.tw/) · [English](https://coffee.sectools.tw/en/)
 
-以手動操作或自動示範練習七種咖啡沖煮方式，另有[咖啡機與器具圖鑑](https://coffee.sectools.tw/gear/)和[台灣咖啡旅行](https://coffee.sectools.tw/taiwan/)。點選導覽列的女僕頭像可開關咖啡師小葵的提示。
+以手動操作或自動示範練習七種咖啡沖煮方式，另有[咖啡機與器具圖鑑](https://coffee.sectools.tw/gear/)和[台灣咖啡旅行](https://coffee.sectools.tw/taiwan/)。咖啡師小葵預設開啟。點選導覽列的女僕頭像可切換，瀏覽器會記住選擇。
 
 ## 本機開發
 
