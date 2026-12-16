@@ -28,3 +28,12 @@ export const sources = [
  ['HARIO','https://global.hario.com/pdf2021/2021catalog.pdf#page=28'],
  ['HARIO','https://www.hario-usa.com/products/ka-ku-coffee-bottle']
 ]
+
+// Positions are percentages of the 3:2 machine plate.
+export const parts=[
+ [46,29,'壓力錶','Pressure gauge','指針顯示系統壓力。這份配方以萃取時約 9 bar 為起點，實際讀值也會受到壓力錶安裝位置影響。','The needle shows system pressure. Start around 9 bar during extraction for this recipe. Readings depend on where the gauge is installed.'],
+ [40,42,'沖煮頭','Group head','熱水經過分水網，流過粉餅。沖煮前先預熱，沖煮後依原廠指示清掉附著的咖啡粉。','The shower screen spreads hot water across the puck. Preheat the group and clean away grounds after brewing as directed by the manufacturer.'],
+ [61,55,'沖煮把手','Portafilter','把手裡的金屬粉碗裝著咖啡粉。填壓後清潔邊緣再扣入沖煮頭。等萃取停止並卸壓後再取下。','A metal basket inside holds the puck. Wipe the rim after tamping and lock the handle into the group. Wait for pressure to release before removing it.'],
+ [24,58,'蒸氣棒','Steam wand','把蒸氣導入牛奶，讓牛奶升溫並融入細小氣泡。打完奶泡後，依說明書清潔蒸氣棒。','Steam heats milk and introduces tiny bubbles for a latte or cappuccino. Follow the machine instructions to clean the wand after use.'],
+ [34,76,'滴水盤','Drip tray','接住滴落的咖啡與沖洗水。想放一台電子秤量測萃取量時，先確認托盤與出水口之間的高度。','The tray catches drips and rinse water. Check clearance between the tray and spout if you want to fit a scale under your cup.']
+]

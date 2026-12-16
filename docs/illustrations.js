@@ -36,7 +36,7 @@ function weighing(p,mist){
  a+=path('M143 151L155 207Q220 219 285 207L297 151Z',silver)+oval(220,151,77,14,'#523321')
  a+=repeat(18,j=>{
   const k=clip(fill*2.3-j*.083)
-  const offset=((j*37)%109)-54
+  const offset=((j*43)%105)-52
   return k?bean(220+offset*(k+.05),39+(107-Math.floor(j/6)*9)*(k**2),j*63+k*90,.98):''
  })
  a+=path('M144 151Q220 176 296 151L285 207Q220 222 155 207Z',silver)
@@ -87,22 +87,23 @@ function face(p){
 function waterPot(p,stream=true,x=245,y=75,end=154,coffee=false){
  const k=smooth(p*4)-smooth((p-.8)*5)
  const flow=coffee?roast:water
- const dx=x-30*k
+ const dx=x-22*k
  const source=coffee?path('M0 0H104L128 61Q133 80 113 82H21Q4 80 12 55L26 17Z',glass)+rect(22,32,91,40,roast,10,'none')+path('M103 8q76 3 22 55','none',ink,10):
  path('M0 0Q20 52 53 38L61 8H125L143 70Q144 82 130 82H59Q44 80 46 62Q6 46 0 0Z',enamel)+rect(53,3,78,12,wood)+rect(83,-10,22,14,gold)+path('M133 14Q187 16 146 65','none',ink,10)+gleam(63,23,43)
- return (stream&&p>0&&p<.98?path(`M${dx} ${y} Q${dx-7} ${y+14} ${dx-7} ${y+20}V${end}`,'none',flow,5*k):'')+group(dx,y,source,-24*k)
+ const streamPath=path(`M${dx} ${y} Q${dx-7} ${y+14} ${dx-7} ${y+20}V${end}`,'none',flow,5*k)
+ return (stream&&p>0&&p<.98?streamPath:'')+group(dx,y,coffee?source:'<g transform="scale(.76)">'+source+'</g>',(coffee?-24:-17)*k)
 }
 function pourOver(p,key){
- const k=key==='drip'?p:0
+ const k=key==='drip'?.58+.42*p:key==='pour'?.08+.5*p:key==='bloom'?.08*p:0
  let a=path('M174 158L142 231Q125 273 220 273T298 231L266 158Z',glass)+path('M291 189Q366 162 298 243','none',ink,11)
- if(k>0)a+=oval(220,256-21*k,73,6+20*k,roast,'none')+drops(220,164,80-43*k,p,amber)
+ if(k>0)a+=oval(220,256-21*k,73,6+20*k,roast,'none')+(k<1?drops(220,164,87-40*k,p,amber):'')
  a+=rect(153,153,134,18,wood)+path('M130 74H310L257 152H183Z',enamel)+rect(136,143,168,14,pine)+repeat(7,j=>path(`M${146+j*24} 82L${190+j*10} 140`,'none','#799c7a',2))
  const f=key==='filter'?smooth(p):1
  a+=path(`M140 ${20+43*f}H300L${285+10*f} 75H${155-10*f}Z`,cream)
  if(key!=='filter')a+=oval(220,63,81,10,'#613724')+oval(220,62,75,6,roast)
  if(key==='bloom'||key==='pour'){
-  const x=221+44*Math.sin(10*p)
-  a+=repeat(12,j=>oval(166+j*10,62+Math.sin(j)*4,2+Math.sin(j+p*10),1.4,gold,'none'))+waterPot(p,true,x,11,62)
+  const x=246+(key==='bloom'?24:48)*Math.sin(12*p)
+  a+=repeat(12,j=>oval(166+j*10,62+Math.sin(j)*4,2+Math.sin(j+p*10),1.4,gold,'none'))+waterPot(p,true,x,-7,62)
  }
  return a
 }
@@ -110,26 +111,28 @@ function siphon(p,key){
  const level=key==='rise'?p:key==='drain'?1-p:key==='steep'?1:0, fill=key==='water'?p:1
  let a=rect(98,266,244,14,pine)+rect(302,71,17,196,wood)+rect(255,121,79,14,gold)+oval(220,195,57,53,glass)
  a+=oval(220,211-8*fill,47*fill,31*(1-level)*fill,key==='drain'?roast:water,'none')
+ if(key==='water')return a+rect(194,128,52,24,glass)+rect(187,123,66,12,silver)+waterPot(p,true,247,54,207-34*p)
  a+=rect(210,91,20,117,glass)+rect(192,130,56,23,pine)+rect(154,42,132,84,glass,15)+rect(147,34,146,15,silver)
  if(level>0)a+=rect(160,120-59*level,120,59*level,key==='rise'?water:roast,10,'none')+drops(220,120,78,key==='rise'?1-p:p,key==='rise'?water:amber)
  if(key==='rise'||key==='steep')a+=group(220,265,path('M-17 0Q-20-16 2-26Q-2-16 9-17Q22-13 14 0Z',amber),Math.sin(35*p)*8)
- if(key==='water')a+=waterPot(p,true,209,7,190)
  if(key==='steep')a+=group(220,86,rect(-4,-81,8,92,wood),24*Math.sin(14*p))
  return a+gleam(173,57,55)
 }
 function immersion(p,key,id){
  const french=id==='french-press', aero=id==='aeropress', pressing=key==='press', pour=key==='pour'
- const top=aero?89:100,bottom=aero?192:262
- const height=(bottom-top-8)*(pour?p:pressing&&aero?1-p:1)
- let a=aero?cup(220,235,pressing?p:0,.88):path('M285 121Q381 101 286 224','none',ink,14)
+ const top=aero?96:french?141:120,bottom=aero?211:262
+ const height=(bottom-top-26)*(pour?p:pressing&&aero?1-smooth(p):1)
+ let a=aero?cup(220,239,pressing?p:0,.88):path(`M285 ${top+21}Q381 ${top+1} 286 224`,'none',ink,14)
  if(aero&&key==='filter')return a+rect(141,154,158,35,wood,9)+oval(220,154,79,12,'#351f15')+oval(220,42+109*smooth(p),73,10,cream)
  a+=rect(150,top,140,bottom-top,glass,14)+rect(156,bottom-height-6,128,height,roast,7,'none')+gleam(166,top+17,bottom-top-38)+rect(143,bottom-12,154,19,aero?wood:pine)
  if(aero&&pressing)a+=drops(220,198,22,p,amber)
- if(pour)a+=waterPot(p,true,239,30,bottom-height-5)
+ if(pour)a+=waterPot(p,true,244,43,bottom-height-5)
  else if(french||aero){
   const h=top+(bottom-top-36)*(pressing?smooth(p):0)
-  a+=rect(aero?171:214,h-80,aero?98:12,86,aero?enamel:silver)+rect(156,h+5,128,16,silver)+
-  (aero?rect(152,h-80,136,16,pine):rect(142,top-7,156,19,silver)+oval(220,h-70,22,12,wood))
+  const rod=aero?89:112
+  a+=rect(aero?171:214,h-rod,aero?98:12,rod+6,aero?enamel:silver)+rect(156,h+5,128,16,silver)+
+  (aero?rect(152,h-rod,136,16,pine):rect(142,top-7,156,19,silver)+oval(220,h-rod,22,12,wood))
+  if(!pressing)a+=group(107,78,oval(0,0,36,36,gold)+oval(0,0,30,30,cream)+path('M0 0L13-8')+group(0,0,path('M0 4V-23','none',pine,3.4),360*p)+oval(0,0,3,3,ink))
  }else a+=rect(139,top-8,162,26,silver,7)+repeat(5,j=>group(111+j*57,52+Math.sin(j+p*7)*15,repeat(3,n=>group(0,0,path('M0 -13V13M-4-10L0-5L4-10M-4 10L0 5L4 10','none','#6198a8',2),n*60)),p*90))
  return a
 }
@@ -156,14 +159,14 @@ export function draw(id,key,p){
  case 'serve':case 'ice':art=cup(204,196,smooth(p),1.55)+waterPot(p,true,215,70,168,true)
  if(key==='ice')art+=repeat(3,j=>group(177+j*23,152+Math.sin(j)*7,rect(-10,-10,22,22,glass,6),20*j))
  break
- case 'done':art=cup(218,181,1,1.9)+group(201,127,steam(p))+bean(125,253,18,1.4)+bean(288,251,-30,1.25)+bean(95,242,-22,1.16);break
+ case 'done':art=cup(218,181,1,1.9)+(id==='cold-brew'?repeat(3,j=>group(182+j*31,143,rect(-13,-13,26,26,glass,7),20*j)):group(201,127,steam(p)))+bean(125,253,18,1.4)+bean(288,251,-30,1.25)+bean(95,242,-22,1.16);break
  default:
  if(id==='moka-pot')art=moka(p,key)
  else if(id==='siphon')art=siphon(p,key)
  else if(id==='pour-over'||key==='drip')art=pourOver(p,key)
  else art=immersion(p,key,id)
  }
- return `<svg aria-hidden="true" viewBox="0 0 440 310" fill="none" stroke="${ink}" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">${defs}
+ const bounds=id==='pour-over'&&key!=='grind'&&key!=='done'?'0 -55 440 365':'0 0 440 310'
+ return `<svg aria-hidden="true" viewBox="${bounds}" fill="none" stroke="${ink}" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">${defs}
  ${oval(220,272,175,14,'#ded8bb','none')}${art}</svg>`
 }
-

@@ -1,4 +1,5 @@
 import { draw } from './illustrations.js'
+import { guideNote } from './aoi.js'
 const $=selector=>document.querySelector(selector)
 const $$=selector=>[...document.querySelectorAll(selector)]
 const en=document.documentElement.lang==='en'
@@ -130,12 +131,28 @@ function simulator(){
  let index=0,auto=false,paused=false,running=false,elapsed=0,frame=0,last=0,painted=-1
  const done=()=>index===steps.length
  const key=()=>steps[index]?.key||'done'
+ let assisted=store.get('aoi')==='on'
+ function showGuide(){
+  document.body.classList.toggle('assisted',assisted)
+  $$('.helper').forEach(btn=>btn.setAttribute('aria-pressed',String(assisted)))
+  $('.actions [data-open="auto"] span').textContent=assisted?t('請小葵示範','Let Aoi brew'):t('自動示範','Watch demo')
+  if(!assisted||!dialog.open)return
+  $('.advice span').textContent=guideNote(key(),id,en)
+  const pose=done()?'serve':index===0?'hello':'tips'
+  $('.advice img').src='/assets/aoi-'+pose+'.webp'
+ }
+ $$('.helper').forEach(btn=>btn.onclick=()=>{
+  assisted=!assisted
+  store.set('aoi',assisted?'on':'off')
+  showGuide()
+ })
+ showGuide()
  const drawAt=q=>art.innerHTML=draw(id,key(),q)
  function controls(){
   action.textContent=done()?replay:auto?(paused?t('繼續播放','Resume'):t('暫停示範','Pause')):running?t('進行中…','Brewing…'):t(...verbs[key()])
-  action.disabled=!auto&&running
-  art.setAttribute('aria-label',action.textContent)
-  art.setAttribute('aria-disabled',String(action.disabled))
+  action.setAttribute('aria-disabled',String(!auto&&running))
+  art.setAttribute('aria-label',t('點選插畫 · ','Tap illustration · ')+action.textContent)
+  art.setAttribute('aria-disabled',String(!auto&&running))
   back.disabled=!index
   skip.hidden=key()!=='spray'||(!auto&&running)
   change.textContent=done()?t('查看沖煮指南','Read brew guide'):auto?t('換我操作','Try it myself'):t('自動示範','Watch demo')
@@ -150,6 +167,7 @@ function simulator(){
   $('#step-name').textContent=done()?t('咖啡完成了！','Coffee is ready!'):steps[index].title
   $('.instructions p').textContent=done()?$('aside p').textContent:steps[index].copy
   drawAt(done()?1:0)
+  showGuide()
   controls()
   if(done()){chime(523);chime(659,.13);chime(784,.26,.5)}
   else if(auto&&!paused)start()
@@ -209,3 +227,20 @@ function simulator(){
 }
 if($('dialog')){timer();guide();simulator()}
 
+
+if($('.parts')){
+ const details=$$('.parts details'),pins=$$('.plate button')
+ function selectPart(j){
+  details.forEach((panel,index)=>{
+   panel.open=j===index
+   pins[index].setAttribute('aria-pressed',String(index===j))
+  })
+ }
+ pins.forEach((b,j)=>{
+  b.onclick=()=>selectPart(j)
+  details[j].querySelector('summary').onclick=e=>{
+   e.preventDefault()
+   selectPart(details[j].open?-1:j)
+  }
+ })
+}

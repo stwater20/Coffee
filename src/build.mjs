@@ -1,9 +1,11 @@
-import { writeFileSync, mkdirSync } from 'node:fs'
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+import { createHash } from 'node:crypto'
 import { recipes } from './recipes.mjs'
-import { regions, machines, accessories, sources } from './features.mjs'
+import { regions, machines, accessories, sources, parts } from './features.mjs'
 import { icon as i } from './icons.mjs'
 
 const host='https://coffee.sectools.tw'
+const version=file=>createHash('sha256').update(readFileSync('docs/'+file)).digest('hex').slice(0,10)
 const routes=[...recipes.map(r=>r.id),'gear','taiwan']
 const path=(id,en)=>(en?'/en/':'/')+(id==='espresso'?'':id+'/')
 const pad=n=>String(n).padStart(2,'0')
@@ -26,10 +28,11 @@ const render=(id,en)=>{
  const logo=`<a class="wordmark" href="${root}"><img src="/assets/mark.svg" alt="" width="48" height="48">Brew Island</a>`
  const langLink=`<a href="${path(id,1-en)}" class="lang" hreflang="${t('en','zh-Hant-TW')}" aria-label="${t('Switch to English','切換成繁體中文')}">${i('globe')}${t('EN','繁中')}</a>`
  const sound=`<button class="sound round" aria-pressed="false" aria-label="${t('沖煮音效','Brewing sounds')}" title="${t('沖煮音效','Brewing sounds')}">${i('mute')}${i('sound')}</button>`
+ const helper=`<button class="helper" aria-pressed="false" aria-label="${t('女僕助手小葵','Maid barista Aoi')}" title="${t('女僕助手小葵','Maid barista Aoi')}"><img width="32" height="32" src="/assets/aoi-icon.webp" alt=""><span>${t('女僕助手','Maid guide')}</span>${i('check')}</button>`
  const nav=[[t('沖煮體驗','Brew Lab'),r?'#brew':root],[t('沖煮指南','Brew Guide'),(r?'':root)+'#guide'],[t('器具圖鑑','Equipment'),href('gear')],[t('台灣咖啡','Taiwan Coffee'),href('taiwan')]]
  const header=`<header><div class="wrap mast">${logo}
  <nav id="nav">${nav.map(([name,link],j)=>`<a href="${link}" ${j===(r?0:tw?3:2)?'aria-current="page"':''}>${name}</a>`).join('')}</nav>
- <div class="controls">${r?sound:''}${langLink}<button class="hamburger round" aria-expanded="false" aria-controls="nav" aria-label="${t('選單','Menu')}">${i('menu')}${i('close')}</button></div></div></header>`
+ <div class="controls">${r?helper+sound:''}${langLink}<button class="hamburger round" aria-expanded="false" aria-controls="nav" aria-label="${t('選單','Menu')}">${i('menu')}${i('close')}</button></div></div></header>`
  const footer=`<footer><div class="wrap">${logo}<span>© 2026 Brew Island</span><a class="sec" href="https://sectools.tw/">${t('探索更多工具','Explore more tools')}<b>SecTools.tw</b> ${i('external')}</a><a class="round" href="#top" aria-label="${t('回到頂部','Back to top')}">${i('up')}</a></div></footer>`
  const titleRow=(a,b,extra='')=>`<div class="section-heading"><h2>${a}</h2>${!en?`<span class="caps">${b}</span>`:''}<span class="rule"></span>${extra}</div>`
  const eyebrow=(value)=>`<div class="eyebrow caps">${i('beans')}<span></span>${value}</div>`
@@ -44,8 +47,9 @@ const render=(id,en)=>{
  <h1>${label}</h1>
  <div class="script" lang="${t('en','zh-Hant-TW')}">${r.name[1-en]}<svg viewBox="0 0 48 38" aria-hidden="true"><path d="M2 24Q8 8 11 6M14 29Q23 16 32 13M20 36Q32 33 39 34" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg></div>
  <p class="lede">${l(r.desc).replace('\n','<br>')}</p>
+ <div class="welcome"><img alt="" width="100" height="146" loading="lazy" src="/assets/aoi-hello.webp"><p><b>${t('歡迎光臨，我是小葵！','Welcome! I’m Aoi.')}</b>${t('今天來杯'+label+'吧。你想動手試試，還是先讓我泡給你看？','Let’s brew '+label+'. Take the lead or let me make a cup for you.')}</p></div>
  <ul class="stats">${stats.map(([ic,x])=>`<li>${ic} ${x}</li>`).join('')}</ul>
- <div class="actions"><button class="pill primary" data-open="manual">${i('hand')}${t('動手沖煮','Start brewing')}</button><button class="pill" data-open="auto">${i('play')}${t('自動示範','Watch demo')}</button></div></div>
+ <div class="actions"><button class="pill primary" data-open="manual">${i('hand')}${t('動手沖煮','Start brewing')}</button><button class="pill" data-open="auto">${i('play')}<span>${t('自動示範','Watch demo')}</span></button></div></div>
  <button class="scene ${id}" data-open="manual" aria-label="${t('動手沖煮','Start brewing')} · ${label}">
  <img src="/assets/${id}.webp" width="1536" height="1024" fetchpriority="high" alt="${l(r.gear)}">
  ${main?`<svg class="flow" viewBox="0 0 1536 1024" aria-hidden="true"><path d="M673 578L674 653M745 578L744 653"/><ellipse cx="674" cy="653" rx="13" ry="3"/><ellipse cx="744" cy="653" rx="13" ry="3"/></svg>`:''}
@@ -60,19 +64,26 @@ const render=(id,en)=>{
  <aside><h3>${i('cup')}${t('調整下一杯','Dial in your next cup')}</h3><p>${l(r.tip)}</p></aside>
  <p class="source">${t('延伸閱讀','Further reading')} · <a href="${sources[index][1]}">${sources[index][0]} ${i('external')}</a></p></div></div></section>
  ${travel}
- <dialog aria-labelledby="step-name"><div class="dialog-bar"><span class="caps"></span>${sound}${langLink}<button class="round close" aria-label="${t('關閉','Close')}">${i('close')}</button></div>
+ <dialog aria-labelledby="step-name"><div class="dialog-bar"><span class="caps"></span>${helper}${sound}${langLink}<button class="round close" aria-label="${t('關閉','Close')}">${i('close')}</button></div>
  <div class="progress"></div>
- <div class="demo"><button class="art"></button><div class="instructions"><div aria-live="polite"><div class="caps" id="counter"></div><h2 id="step-name"></h2><p></p></div>
+ <div class="demo"><div class="worktop"><button class="art"></button><div class="advice" aria-live="polite"><div><b>${t('小葵','Aoi')}</b><span></span></div><img alt="" width="150" height="219"></div></div><div class="instructions"><div aria-live="polite"><div class="caps" id="counter"></div><h2 id="step-name"></h2><p></p></div>
  <div class="demo-controls"><button class="round prev" aria-label="${t('上一步','Back one step')}">${i('left')}</button><button class="pill primary act"></button></div>
  <div class="options"><button class="inline skip">${t('略過噴水','Skip misting')}</button><button class="inline switch"></button></div></div></div></dialog>`
  }
 
+ function partsGuide(){
+  return titleRow(t('認識義式咖啡機','Inside the espresso machine'),'ESPRESSO MACHINE')+
+   `<section class="parts"><div class="plate"><img src="/assets/espresso.webp" width="1536" height="1024" alt="${t('義式咖啡機構造','Espresso machine parts')}">
+   ${parts.map(([x,y,zh,eng],j)=>`<button style="left:${x}%;top:${y}%" aria-label="${j+1} · ${t(zh,eng)}" aria-pressed="${j===0}">${j+1}</button>`).join('')}</div>
+   <div class="parts-list">${parts.map((a,j)=>`<details name="parts" ${j?'':'open'}><summary><span>${j+1}</span>${a[2+en]}${i('down')}</summary><p>${a[4+en]}</p></details>`).join('')}</div>
+   </section>`
+ }
  function articles(){
  const places=regions.map((a,j)=>`<article><div class="caps">0${j+1} / ${a[1].split(',')[0]}</div><h2>${l(a)}</h2><p>${a[4+en]}</p><div><a class="inline" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(a[2])}">${i('pin')} ${t('地圖','Map')}</a><a class="inline" href="${text(a[3])}">${t('官方介紹','Local guide')} ${i('external')}</a></div></article>`).join('')
  const gear=[...recipes,...accessories].map((x,j)=>`<article id="${x.id}"><img loading="lazy" src="/assets/mini-${x.id}.webp" width="150" height="150" alt=""><div><h3>${l(x.gear)}</h3><p>${l(x.why)}</p>${j<7?`<a class="inline" href="${href(x.id)}">${t('體驗沖煮','Try brewing')} ${i('right')}</a>`:''}</div></article>`).join('')
  return tw?`<div class="feature banner"><img src="/assets/taiwan.webp" width="768" height="512" alt="${t('阿里山的咖啡果實與登山鐵路插畫','Coffee cherries and a mountain railway in Alishan')}"><div>${eyebrow('TAIWAN COFFEE')}<h1>${t('台灣咖啡之旅','Coffee in Taiwan')}</h1><p>${description}</p></div></div><section class="places">${places}</section>
  <aside><h2>${t('怎麼挑一包台灣豆？','Choosing a bag to take home')}</h2><p>${t('看看包裝上的生產地、莊園、品種、處理法和烘焙日期，確認咖啡豆是在台灣種植。第一次比較產地時，挑兩款烘焙度相近、處理法相同的豆子，用同一個手沖配方各泡一杯。','Check the growing region, farm, variety, processing method and roast date. Look for beans grown in Taiwan. To compare regions, choose two lots with similar roasts and the same process. Brew each with the same pour-over recipe.')}</p><a class="inline" href="${href('pour-over')}">${t('試試手沖咖啡','Try a pour over')} ${i('right')}</a></aside>`:
- `<div class="heading">${eyebrow('COFFEE EQUIPMENT')}<h1>${t('咖啡器具圖鑑','Coffee equipment')}</h1><p>${description}</p></div>${titleRow(t('怎麼選咖啡機？','Which machine suits you?'),'MACHINES')}<section class="machines">${machines.map(x=>`<article><h3>${l(x)}</h3><p>${x[2+en]}</p></article>`).join('')}</section>${titleRow(t('沖煮器具','Brewing tools'),'BREWING TOOLS')}<section class="gear">${gear}</section>${travel}`
+ `<div class="heading">${eyebrow('COFFEE EQUIPMENT')}<h1>${t('咖啡器具圖鑑','Coffee equipment')}</h1><p>${description}</p></div>${partsGuide()}${titleRow(t('怎麼選咖啡機？','Which machine suits you?'),'MACHINES')}<section class="machines">${machines.map(x=>`<article><h3>${l(x)}</h3><p>${x[2+en]}</p></article>`).join('')}</section>${titleRow(t('沖煮器具','Brewing tools'),'BREWING TOOLS')}<section class="gear">${gear}</section>${travel}`
  }
  const content=r?methodPage():articles()
  const cover=tw?'taiwan':r?id:'espresso'
@@ -98,9 +109,9 @@ const render=(id,en)=>{
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces.woff2" crossorigin>
 ${!en?'<link rel="preload" as="font" type="font/woff2" href="/fonts/serif-tc.woff2" crossorigin>':''}
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v=${version('style.css')}">
 <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':schema})}</script>
-<script type="module" src="/site.js"></script>
+<script type="module" src="/site.js?v=${version('site.js')}"></script>
 </head>
 <body data-method="${id}" id="top">${header}<main class="wrap">${content}</main>${footer}</body></html>`
 }
@@ -116,4 +127,3 @@ Allow: /
 Sitemap: ${host}/sitemap.xml
 `)
 writeFileSync('docs/404.html',`<!doctype html><html lang="zh-Hant-TW"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>404 | Brew Island</title><link rel="stylesheet" href="/style.css"><main class="wrap heading"><img width="160" src="/assets/mini-pour-over.webp" alt=""><h1>404</h1><p>找不到這個頁面。 Page not found.</p><a class="pill primary" href="/">回到沖煮體驗</a> <a class="pill" href="/en/">Brew in English</a></main></html>`)
-
