@@ -1,0 +1,26 @@
+const paths = {
+ beans:'<g transform="rotate(38 8 9)"><ellipse cx="8" cy="9" rx="5.2" ry="8"/><path d="M8 1C3 9 13 10 8 17"/></g><path d="M15.5 9C23 7 25 17 19 21C14 25 8 21 9 17M21 10C15 11 19 19 11 21"/>',
+ clock:'<circle cx="12" cy="12" r="9.4"/><path d="M12 6v6l4 2.5"/>',
+ gauge:'<path d="M3.5 18a10 10 0 1 1 17 0zM12 14l5-6M5 12h1m1-5 1 1m4-3v1m6 6h1"/><circle cx="12" cy="14" r="1"/>',
+ water:'<path d="M12 2C10 6 5 10 5 15a7 7 0 0 0 14 0c0-5-5-9-7-13ZM8 15q0 3 3 3"/>',
+ thermometer:'<path d="M9 14V5a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0M12 10v8M18 5h2m-2 4h2"/>',
+ hand:'<path d="M8.5 12V5.6a1.7 1.7 0 0 1 3.4 0v6-2a1.6 1.6 0 0 1 3.2 0v2.8-1.6a1.6 1.6 0 0 1 3.2 0v2.6-1a1.6 1.6 0 0 1 3.2.1v3.8c0 3.3-2.3 5.9-5.6 5.9h-2.6c-2.8 0-4.1-.8-5.8-2.8l-3.8-4.8c-1.3-1.7.7-3.5 2.4-2.2l2.4 2ZM4 8H2m3-4L3.5 2.5M15 4l1.5-1.5"/>',
+ play:'<path fill="currentColor" d="M6 4.8q0-2 2-.8l12 7q1.6 1 0 2L8 20q-2 1-2-.8z"/>',
+ pause:'<path stroke-width="3.8" d="M8 5v14M16 5v14"/>',
+ globe:'<circle cx="12" cy="12" r="9.7"/><ellipse cx="12" cy="12" rx="4.2" ry="9.7"/><path d="M2.3 12h19.4"/>',
+ down:'<path d="m6 9 6 6 6-6"/>',
+ right:'<path d="M4 12h16m-7-7 7 7-7 7"/>',
+ left:'<path d="M20 12H4m7-7-7 7 7 7"/>',
+ up:'<path d="M12 20V4m-7 7 7-7 7 7"/>',
+ external:'<path d="m5 19 14-14M6 5h13v13"/>',
+ check:'<path d="m5 12 5 5 9-10" stroke-width="2.5"/>',
+ close:'<path d="M5 5l14 14M5 19 19 5"/>',
+ menu:'<path d="M2 5h20M2 12h20M2 19h20"/>',
+ reset:'<path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/>',
+ sound:'<path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>',
+ mute:'<path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5m0-5-5 5"/>',
+ pin:'<path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 1 1 16 0"/><circle cx="12" cy="10" r="3"/>',
+ link:'<path d="m10 14 4-4M8 11l-3 3a4 4 0 0 0 5 6l4-4m2-3 3-3a4 4 0 0 0-5-6l-4 4"/>',
+ cup:'<path d="M3 9h14v6a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5zM17 10h2a3 3 0 0 1 0 6h-2M6 6V3m4 3V3m4 3V3"/>'
+}
+export const icon=key=>`<svg class="i i-${key}" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${paths[key]}</svg>`
