@@ -30,7 +30,7 @@ const render=(id,en)=>{
  <div class="controls">${r?helper+sound:''}${langLink}<button class="hamburger round" aria-expanded="false" aria-controls="nav" aria-label="${t('選單','Menu')}">${i('menu')}${i('close')}</button></div></div></header>`
  const credit=t('由 <b>SecTools.tw</b> 設計與維護','Designed and maintained by <b>SecTools.tw</b>')
  const support=main?`<div class="st-support"><a class="st-coffee" href="https://buymeacoffee.com/stwater20" target="_blank" rel="noopener noreferrer" title="Buy Me a Coffee"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h14v6a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6ZM17 10h2a3 3 0 0 1 0 6h-2M6 5V3m4 2V2m4 3V3"/></svg><span>${t('請我喝杯咖啡','Buy me a coffee')}</span></a></div>`:''
- const footer=`<footer><div class="wrap">${logo}<span>© 2026 Brew Island</span><a class="sec" href="https://sectools.tw/">${credit}</a><a class="round" href="#top" aria-label="${t('回到頂部','Back to top')}">${i('up')}</a></div></footer>`
+ const footer=`<footer><div class="wrap">${logo}<span>© 2026 Brew Island</span><a class="sec" href="https://sectools.tw/">${credit}</a>${support}<a class="round" href="#top" aria-label="${t('回到頂部','Back to top')}">${i('up')}</a></div></footer>`
  const titleRow=(a,b,extra='')=>`<div class="section-heading"><h2>${a}</h2>${!en?`<span class="caps">${b}</span>`:''}<span class="rule"></span>${extra}</div>`
  const eyebrow=(value)=>`<div class="eyebrow caps">${i('beans')}<span></span>${value}</div>`
  const travel=`<article class="feature"><img src="/assets/taiwan.webp" width="768" height="512" loading="lazy" alt="${t('阿里山小火車與山坡上的咖啡園插畫','Illustration of a train passing a hillside coffee farm in Alishan')}"><div>${eyebrow('TAIWAN COFFEE')}<h2>${t('從產地喝懂台灣咖啡','A taste of Taiwan')}</h2><p>${t('從古坑的山坡、阿里山的雲霧，到東山的咖啡公路，跟著一顆咖啡果實去旅行。','Follow the coffee harvest from Gukeng through misty Alishan to the winding roads of Dongshan.')}</p><a class="inline" href="${href('taiwan')}">${t('探索台灣產區','Visit the growing regions')} ${i('right')}</a></div></article>`
@@ -120,21 +120,23 @@ ${!en?'<link rel="preload" as="font" type="font/woff2" href="/fonts/serif-tc.wof
 ${main?`<style>
 @media (max-width: 360px) { .methods { margin-inline: -4%; } }
 /* Buy Me a Coffee */
-.st-support { display: flex; justify-content: center; align-items: center; box-sizing: border-box; width: 100%; padding: 16px 12px; }
-a.st-coffee {
+.st-support { display: flex; justify-content: center; align-items: center; box-sizing: border-box; width: auto; padding: 0; }
+footer .wrap { flex-wrap: wrap; }
+@media (max-width: 720px) { footer .st-support { grid-column: 1 / -1; justify-content: flex-start; } }
+.st-support a.st-coffee {
   display: inline-flex; align-items: center; justify-content: center;
   box-sizing: border-box; max-width: 100%; width: fit-content; min-height: 44px;
   padding: 10px 18px; gap: 8px; border: 0; border-radius: 24px;
   background: #ffdd00; color: #202419; text-decoration: none; text-transform: none;
   font: 700 15px/1.4 system-ui, sans-serif; letter-spacing: normal; white-space: nowrap;
 }
-a.st-coffee svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; }
-a.st-coffee span { font: inherit; color: inherit; letter-spacing: inherit; }
-a.st-coffee:hover { background: #ffcf00; color: #202419; text-decoration: underline; text-underline-offset: 3px; }
-a.st-coffee:focus-visible { outline: 3px solid #356c76; outline-offset: 4px; }
+.st-support a.st-coffee svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; }
+.st-support a.st-coffee span { font: inherit; color: inherit; letter-spacing: inherit; }
+.st-support a.st-coffee:hover { background: #ffcf00; color: #202419; text-decoration: underline; text-underline-offset: 3px; }
+.st-support a.st-coffee:focus-visible { outline: 3px solid #356c76; outline-offset: 4px; }
 @media print { .st-support, a.st-coffee { display: none; } }
 </style>`:''}</head>
-<body data-method="${id}" id="top">${header}<main class="wrap">${content}</main>${support}${footer}</body></html>`
+<body data-method="${id}" id="top">${header}<main class="wrap">${content}</main>${footer}</body></html>`
 }
 for(const id of routes) for(const en of [0,1]){
  const dir='docs'+path(id,en)
