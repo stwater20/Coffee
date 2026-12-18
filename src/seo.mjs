@@ -43,10 +43,18 @@ export function metadata({id,en,r,lang,label,l,t}){
   const water=home?t('93°C 熱水','Hot water at 93°C'):moka?t('常溫水至安全閥下緣','Room-temperature water to just below the valve'):l(r.water)
   const recipe={'@type':'Recipe','@id':url+'#recipe',name:t(label+'沖煮配方',coffeeName+' Recipe'),url:url+'#guide',
    inLanguage:lang,description:l(r.desc).replace('\n',en?' ':''),image:[host+'/assets/'+id+'.webp',image],
+   author:{'@type':'Organization',name:'Brew Island',url:host+'/'},
+   keywords:[label,l(r.gear),l(r.grind)].join(', '),
    recipeCategory:t('咖啡飲品','Drink'),
    recipeIngredient:[r.dose+t(' g 咖啡豆',' g coffee beans'),water],
    tool:[{'@type':'HowToTool',name:l(r.gear)}],
    recipeInstructions:r.steps.map((s,j)=>({'@type':'HowToStep',name:s[1+en],text:s[3+en],url:url+'#step-'+(j+1),position:j+1}))}
+  // Keep preparation separate from the displayed brew timer. Siphon times only steeping.
+  if(id!=='siphon'){
+   recipe.prepTime='PT'+r.prepMinutes+'M'
+   recipe.cookTime='PT'+r.timer+'S'
+  }
+  if(home)recipe.recipeCuisine=t('義式','Italian')
   if(home)recipe.recipeYield=t('36 g 義式濃縮','36 g espresso')
   if(id==='cold-brew')recipe.recipeIngredient.push(t('冰塊','Ice'))
   schema.push(recipe)

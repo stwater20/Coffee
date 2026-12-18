@@ -55,10 +55,10 @@ const render=(id,en)=>{
  <section id="guide">${titleRow(t(label+'沖煮指南',label+' brew guide'),'BREW GUIDE',`<button class="inline share">${i('link')}<span>${t('複製連結','Copy link')}</span></button>`)}
  <div class="guide-grid"><div class="info"><div class="recipe"><a class="inline" href="${href('gear')}#${id}">${l(r.gear)} ${i('right')}</a>
  <dl>${params.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
- <div class="timer" data-duration="${r.timer}"><div>${i('clock')}${t('實際沖煮計時','Brew timer')}</div><div><output role="timer" aria-live="off"></output><button class="round run" aria-label="${t('開始或暫停計時','Start or pause timer')}">${i('play')}${i('pause')}</button><button class="round reset" aria-label="${t('重設計時','Reset timer')}">${i('reset')}</button></div><small>${l(r.start)}</small></div></div></div>
+ <div class="timer" data-duration="${r.timer}"><div>${i('clock')}${t('實際沖煮計時','Brew timer')}</div><div><output role="timer" aria-live="off"></output><button class="round run" aria-label="${t('開始或暫停計時','Start or pause timer')}">${i('play')}${i('pause')}</button><button class="round reset" aria-label="${t('重設計時','Reset timer')}">${i('reset')}</button></div><small>${l(r.start)}${r.prepMinutes?t(' 另預留約 '+r.prepMinutes+' 分鐘秤豆、研磨，不含預熱。',' Allow about '+r.prepMinutes+' extra minutes to weigh and grind, excluding preheating.'):''}</small></div></div></div>
  <div><ol>${r.steps.map(([key,zh,eng,body,copy],j)=>`<li id="step-${j+1}" data-step="${key}"><span>${pad(j+1)}</span><div><h3>${t(zh,eng)}${key==='spray'?`<small>${t('選用','Optional')}</small>`:''}</h3><p>${t(body,copy)}</p></div></li>`).join('')}</ol>
  <aside><h3>${i('cup')}${t('調整下一杯','Dial in your next cup')}</h3><p>${l(r.tip)}</p></aside>
- <p class="source">${t('延伸閱讀','Further reading')} · <a href="${sources[index][1]}">${sources[index][0]}</a></p></div></div></section>
+ <p class="source">Brew Island · ${t('延伸閱讀','Further reading')} · <a href="${sources[index][1]}">${sources[index][0]}</a></p></div></div></section>
  ${travel}
  <dialog aria-labelledby="step-name"><div class="dialog-bar"><span class="caps"></span>${helper}${sound}${langLink}<button class="round close" aria-label="${t('關閉','Close')}">${i('close')}</button></div>
  <div class="progress"></div>

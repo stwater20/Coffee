@@ -1,7 +1,7 @@
 // Each pair has a Traditional Chinese and an English edition. Times are for real brewing.
 export const recipes = [
 {
- id:'espresso', name:['義式濃縮','Espresso'], dose:18, time:['25–30 秒','25–30 sec'], timer:28,
+ id:'espresso', prepMinutes:2, name:['義式濃縮','Espresso'], dose:18, time:['25–30 秒','25–30 sec'], timer:28,
  grind:['細研磨','Fine'], water:['36 g 咖啡液','36 g espresso'], temp:'93°C',
  desc:['用高壓熱水穿過細緻的咖啡粉，萃取出一小杯\n帶有金色油脂、口感濃厚的義式濃縮。','Hot water meets finely ground coffee under pressure. A short, rich shot emerges beneath a layer of golden crema.'],
  gear:['半自動義式咖啡機','Espresso machine'],
@@ -18,7 +18,7 @@ export const recipes = [
  ]
 },
 {
- id:'pour-over',name:['手沖咖啡','Pour Over'],dose:15,time:['約 3 分鐘','3 min'],timer:180,grind:['中研磨','Medium'],water:['240 g 水','240 g water'],temp:'92°C',
+ id:'pour-over', prepMinutes:2,name:['手沖咖啡','Pour Over'],dose:15,time:['約 3 分鐘','3 min'],timer:180,grind:['中研磨','Medium'],water:['240 g 水','240 g water'],temp:'92°C',
  desc:['讓熱水緩緩繞圈，穿過濾紙和新鮮咖啡粉。\n用注水的節奏，帶出乾淨細緻的花果香。','Guide a thin stream of water in gentle spirals. A paper filter lets delicate fruit and floral notes shine in a clean cup.'],
  gear:['手沖濾杯與分享壺','Dripper and server'],
  why:['錐形濾杯引導水流穿過咖啡粉，濾紙截住細粉和部分油脂。喜歡清爽口感、想比較不同產地時很適合。','A cone directs water through the bed while paper catches fines and some oils. Good for bright cups and comparing origins.'],
@@ -32,7 +32,7 @@ export const recipes = [
  ['drip','等咖啡滴完','Let it drain','約 3 分鐘時水流轉為零星滴落，移開濾杯。輕晃分享壺，混合前後段的咖啡液。','At around 3 minutes the stream should slow to drips. Remove the dripper and swirl the server to blend the brew.']]
 },
 {
- id:'moka-pot',name:['摩卡壺','Moka Pot'],dose:16,time:['約 5 分鐘','5 min'],timer:300,grind:['中細研磨','Medium-fine'],water:['水至安全閥下緣','Below the valve'],temp:['常溫水','Room temp.'],
+ id:'moka-pot', prepMinutes:2,name:['摩卡壺','Moka Pot'],dose:16,time:['約 5 分鐘','5 min'],timer:300,grind:['中細研磨','Medium-fine'],water:['水至安全閥下緣','Below the valve'],temp:['常溫水','Room temp.'],
  desc:['用爐火加熱下壺，讓蒸氣壓力推動熱水上升。\n聽見咕嚕聲，一壺濃郁的咖啡就好了。','Steam pressure pushes hot water up through the grounds. Listen for the first gurgle to catch a bold, concentrated cup.'],
  gear:['爐煮摩卡壺','Stovetop moka pot'],
  why:['由下壺、漏斗粉槽和上壺組成。適合喜歡濃厚咖啡又想節省空間的人。依每次飲用量選尺寸，先確認爐具相容。','A boiler, funnel and collector make strong coffee in little space. Size the brewer for your usual batch and check stove compatibility.'],
@@ -46,7 +46,7 @@ export const recipes = [
  ['serve','離火倒杯','Take off the heat','一聽到咕嚕聲就關火，握住隔熱手柄移開壺身。待咖啡停止湧出再倒杯，等壺完全冷卻後才拆洗。','At the first gurgle turn off the heat and lift by the insulated handle. Pour once the flow stops. Cool completely before opening.']]
 },
 {
- id:'french-press',name:['法式濾壓','French Press'],dose:20,time:['4 分鐘','4 min'],timer:240,grind:['粗研磨','Coarse'],water:['300 g 水','300 g water'],temp:'94°C',
+ id:'french-press', prepMinutes:2,name:['法式濾壓','French Press'],dose:20,time:['4 分鐘','4 min'],timer:240,grind:['粗研磨','Coarse'],water:['300 g 水','300 g water'],temp:'94°C',
  desc:['讓粗磨咖啡粉在熱水裡舒展，再緩緩壓下濾網。\n保留更多咖啡油脂，喝起來圓潤厚實。','Coarse grounds steep freely in hot water. A metal mesh lets more oils through for a full, rounded cup.'],
  gear:['法式濾壓壺','French press'],
  why:['玻璃或金屬壺配上網狀活塞，方便一次沖出多杯。金屬網會留下少許細粉，倒到最後時放慢速度。','A mesh plunger in a glass or metal jug makes several cups at once. Expect some sediment and pour slowly near the end.'],
@@ -60,7 +60,7 @@ export const recipes = [
  ['serve','倒入杯中','Decant','將咖啡緩緩倒入杯子或分享壺，讓沉澱留在壺底，避免咖啡繼續浸泡。','Decant slowly into cups or a server, leaving any sediment behind so the coffee stops steeping.']]
 },
 {
- id:'aeropress',name:['愛樂壓','AeroPress'],dose:15,time:['約 2 分鐘','2 min'],timer:120,grind:['中細研磨','Medium-fine'],water:['200 g 水','200 g water'],temp:'88°C',
+ id:'aeropress', prepMinutes:2,name:['愛樂壓','AeroPress'],dose:15,time:['約 2 分鐘','2 min'],timer:120,grind:['中細研磨','Medium-fine'],water:['200 g 水','200 g water'],temp:'88°C',
  desc:['先浸泡，再用手掌輕輕加壓。\n一支輕巧的壓筒，就能沖出滑順飽滿的咖啡。','Steep first, then press gently with your palm. This small, portable brewer makes a smooth, satisfying cup.'],
  gear:['愛樂壓','AeroPress brewer'],
  why:['壓筒結合浸泡與紙濾，體積小，適合旅行。搭配能穩穩承重的杯子，採用正放法操作。','This travel-friendly cylinder combines immersion with paper filtration. Brew upright on a sturdy cup that can take the pressure.'],
@@ -88,7 +88,7 @@ export const recipes = [
  ['drain','移開熱源','Let it draw down','關掉並移開熱源。待咖啡完全流回下壺，依器具說明小心取下上壺，握住把手倒出咖啡。','Turn off and remove the heat source. Once all the coffee has drawn down, carefully remove the top as directed and pour using the handle.']]
 },
 {
- id:'cold-brew',name:['冷萃咖啡','Cold Brew'],dose:40,time:['8 小時','8 hours'],timer:28800,grind:['粗研磨','Coarse'],water:['480 g 水','480 g water'],temp:['冷藏','Chilled'],
+ id:'cold-brew', prepMinutes:2,name:['冷萃咖啡','Cold Brew'],dose:40,time:['8 小時','8 hours'],timer:28800,grind:['粗研磨','Coarse'],water:['480 g 水','480 g water'],temp:['冷藏','Chilled'],
  desc:['讓冷水在冰箱裡慢慢帶出咖啡的甜感。\n睡前準備，隔天早晨就有清涼柔和的一杯。','Let cold water coax out sweetness overnight in the fridge. Wake up to a cool, mellow cup ready for ice.'],
  gear:['冷萃壺','Cold brew pitcher'],
  why:['可拆式細網方便過濾，也可以用潔淨有蓋的玻璃罐和濾紙。適合晚上準備、隔天享用。','A removable mesh simplifies straining. A clean jar with a lid and a paper filter also works well for an overnight batch.'],
