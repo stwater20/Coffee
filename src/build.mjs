@@ -29,7 +29,7 @@ const render=(id,en)=>{
  <nav id="nav">${nav.map(([name,link],j)=>`<a href="${link}" ${j===(r?0:tw?3:2)?'aria-current="page"':''}>${name}</a>`).join('')}</nav>
  <div class="controls">${r?helper+sound:''}${langLink}<button class="hamburger round" aria-expanded="false" aria-controls="nav" aria-label="${t('選單','Menu')}">${i('menu')}${i('close')}</button></div></div></header>`
  const credit=t('由 <b>SecTools.tw</b> 設計與維護','Designed and maintained by <b>SecTools.tw</b>')
- const support=main?`<div class="st-support"><a class="st-coffee" href="https://buymeacoffee.com/stwater20" target="_blank" rel="noopener noreferrer" title="Buy Me a Coffee"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h14v6a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6ZM17 10h2a3 3 0 0 1 0 6h-2M6 5V3m4 2V2m4 3V3"/></svg><span>${t('請我喝杯咖啡','Buy me a coffee')}</span></a></div>`:''
+ const support=main?`<div class="st-support"><a class="st-coffee" href="https://ko-fi.com/stwater20" target="_blank" rel="noopener noreferrer" title="Ko-fi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h14v6a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6ZM17 10h2a3 3 0 0 1 0 6h-2M6 5V3m4 2V2m4 3V3"/></svg><span>${t('請我喝杯咖啡','Support on Ko-fi')}</span></a></div>`:''
  const footer=`<footer><div class="wrap">${logo}<span>© 2026 Brew Island</span><a class="sec" href="https://sectools.tw/">${credit}</a>${support}<a class="round" href="#top" aria-label="${t('回到頂部','Back to top')}">${i('up')}</a></div></footer>`
  const titleRow=(a,b,extra='')=>`<div class="section-heading"><h2>${a}</h2>${!en?`<span class="caps">${b}</span>`:''}<span class="rule"></span>${extra}</div>`
  const eyebrow=(value)=>`<div class="eyebrow caps">${i('beans')}<span></span>${value}</div>`
@@ -119,7 +119,7 @@ ${!en?'<link rel="preload" as="font" type="font/woff2" href="/fonts/serif-tc.wof
 <script type="module" src="/site.js?v=${version('site.js')}"></script>
 ${main?`<style>
 @media (max-width: 360px) { .methods { margin-inline: -4%; } }
-/* Buy Me a Coffee */
+/* Ko-fi */
 .st-support { display: flex; justify-content: center; align-items: center; box-sizing: border-box; width: auto; padding: 0; }
 footer .wrap { flex-wrap: wrap; }
 @media (max-width: 720px) { footer .st-support { grid-column: 1 / -1; justify-content: flex-start; } }
